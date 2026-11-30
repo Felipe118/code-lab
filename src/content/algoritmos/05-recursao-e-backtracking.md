@@ -6,6 +6,14 @@ summary: "Como pensar recursivamente, o que acontece na pilha de chamadas e como
 tags: [recursão, backtracking, pilha de chamadas, busca exaustiva]
 ---
 
+## O que é recursão (e o que é backtracking)
+
+**Recursão** é uma técnica em que uma função resolve um problema chamando **a si mesma** para resolver uma versão menor do mesmo problema. Por exemplo, a soma de uma lista é o primeiro item mais a soma do resto da lista. Toda função recursiva precisa de um **caso base**, a versão tão pequena que se resolve sem chamar a si mesma. Sem ele, a função nunca termina.
+
+**Backtracking** (retrocesso) é uma aplicação da recursão para explorar possibilidades: constrói a solução passo a passo e, quando uma escolha não leva a uma solução, **desfaz** essa escolha e tenta outra. É como percorrer um labirinto voltando sempre que se chega a um beco sem saída. O termo é atribuído ao matemático D. H. Lehmer, nos anos 1950. O backtracking está por trás de solucionadores de Sudoku, de problemas de tabuleiro e da geração de combinações.
+
+**Antes de ler:** saber escrever funções e chamar uma função de dentro de outra. As lições de Big O sobre recursão complementam a parte de custo, mas não são obrigatórias.
+
 ## O problema
 
 Muitos problemas têm uma propriedade curiosa: a solução para o problema inteiro contém a solução para uma versão **menor do mesmo problema**. Somar uma lista é somar o primeiro item com a soma do resto. Percorrer uma árvore é visitar a raiz e percorrer as subárvores. Ordenar é ordenar metades.

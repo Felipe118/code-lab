@@ -6,9 +6,17 @@ summary: "Como a divisão e conquista leva a ordenação de O(n²) para O(n log 
 tags: [ordenação, divisão e conquista, recursão, complexidade]
 ---
 
+## O que são merge sort e quick sort
+
+São dois algoritmos de ordenação **rápidos**, que levam o tempo de ordenar de O(n²) para O(n log n). Os dois usam a estratégia da **divisão e conquista**: dividir o problema em partes menores, resolver cada parte e combinar os resultados.
+
+O **merge sort** ("ordenação por intercalação") divide o array ao meio, ordena cada metade e depois **junta** as duas metades já ordenadas em uma só. Foi proposto por John von Neumann em 1945. O **quick sort** ("ordenação rápida") escolhe um elemento chamado **pivô**, separa os menores de um lado e os maiores do outro, e repete nos dois lados. Foi criado por Tony Hoare em 1959. A diferença principal: o merge sort faz o trabalho na hora de juntar, o quick sort na hora de dividir.
+
+**Antes de ler:** a lição "Ordenação simples" (inclusive os conceitos de inversão, estabilidade e ordenação no lugar) e uma noção de recursão. A próxima lição da trilha aprofunda a recursão, mas aqui basta saber que uma função pode chamar a si mesma.
+
 ## O problema
 
-Bubble e insertion sort comparam e trocam vizinhos. Cada troca corrige uma única inversão, então arrays muito desordenados custam O(n²). Para ir além, é preciso **desfazer muitas inversões de uma vez**.
+Bubble e insertion sort comparam e trocam vizinhos. Cada troca corrige uma única **inversão** (um par de elementos fora de ordem, definido na lição anterior), então arrays muito desordenados custam O(n²). Para ir além, é preciso **desfazer muitas inversões de uma vez**.
 
 A estratégia é a **divisão e conquista**: dividir o problema em partes menores, resolver cada uma e combinar os resultados. Dois algoritmos clássicos aplicam essa ideia de formas opostas:
 
@@ -80,6 +88,12 @@ Essa forma de particionar se chama esquema de Lomuto. Existem outras (como a de 
 
 **Custo:** se o pivô divide o intervalo em partes parecidas, é a mesma recorrência do merge sort: **O(n log n)**. Se o pivô é sempre o menor ou o maior (por exemplo, array já ordenado com pivô no fim), cada partição remove só um elemento e a recorrência vira `T(n) = T(n-1) + O(n)`, que dá **O(n²)**. Usa pouca memória extra (a pilha de recursão, O(log n) em média) e **não é estável**.
 
+## Exemplos passo a passo
+
+**A junção do merge sort.** Suponha as duas metades já ordenadas, `[2, 5]` e `[4, 7]`. Olha-se só o início de cada uma: 2 contra 4, o menor é 2 e vai para o resultado. Agora 5 contra 4: o menor é 4. Depois 5 contra 7: o menor é 5. A metade da esquerda acabou, então o que sobra da direita (o 7) é copiado sem comparar. O resultado é `[2, 4, 5, 7]`, com 3 comparações. Isso funciona porque cada metade já está em ordem: o menor elemento que ainda não foi usado só pode ser o primeiro de uma das duas metades. Como cada elemento é movido uma vez, juntar duas metades custa O(n).
+
+**A partição do quick sort.** Com `[3, 1, 4, 2]` e pivô 2 (o último elemento), percorre-se o array levando os menores que o pivô para o começo: o 3 não é menor; o 1 é menor e vai para o início (`[1, 3, 4, 2]`); o 4 não é menor. No fim, o pivô é trocado com o primeiro elemento que não é menor (o 3), e o array vira `[1, 2, 4, 3]`. Agora o 2 está na **posição definitiva**: tudo à esquerda é menor e tudo à direita é maior, então ele nunca mais precisa se mover. Só falta ordenar `[1]` e `[4, 3]` do mesmo jeito, e `[4, 3]` se resolve com mais uma partição, que dá `[3, 4]`.
+
 ## Veja os dois em ação
 
 Comece pelo merge sort e depois troque para o quick sort. Em seguida mude a entrada para **já ordenada** e compare os contadores.
@@ -103,6 +117,8 @@ O que observar:
 | Merge sort | O(n log n) | O(n log n) | O(n log n) | O(n) | Sim |
 | Quick sort | O(n log n) | O(n log n) | O(n²) | O(log n) em média | Não |
 | Heap sort (não visto aqui) | O(n log n) | O(n log n) | O(n log n) | O(1) | Não |
+
+Os termos da tabela foram definidos na lição anterior: **estável** é o algoritmo que mantém a ordem relativa de elementos iguais, e ordenar **no lugar** (*in place*) é usar só O(1) de memória além do próprio array.
 
 ## É possível ser mais rápido que O(n log n)?
 

@@ -6,6 +6,16 @@ summary: "Como representar grafos e percorrê-los com BFS e DFS, o que cada um g
 tags: [grafos, BFS, DFS, percurso, fila, pilha]
 ---
 
+## O que é um grafo, e o que são busca em largura e em profundidade
+
+Um **grafo** é uma estrutura que representa **relações entre coisas**. Ele é formado por **vértices** (ou nós), que são os itens, e **arestas**, que são as ligações entre dois vértices. Pessoas e amizades, cidades e estradas, páginas e links: tudo isso são grafos. Quando as arestas têm um custo (distância, tempo, preço), dizemos que o grafo tem **pesos**.
+
+**Percorrer** um grafo é visitar seus vértices seguindo as arestas. A **busca em largura** (BFS, do inglês *breadth-first search*) visita primeiro tudo que está a um passo do início, depois a dois passos, e assim por diante, em camadas. A **busca em profundidade** (DFS, *depth-first search*) segue um caminho o mais fundo possível e só volta quando não há mais saída, como explorar um labirinto. A exploração de labirintos com um fio ou giz, que inspira a DFS, é descrita desde o século XIX.
+
+A diferença entre as duas está na estrutura que decide quem visitar em seguida: uma **fila** atende quem chegou primeiro (primeiro a entrar, primeiro a sair), e uma **pilha** atende quem chegou por último (último a entrar, primeiro a sair). A BFS usa uma fila e a DFS usa uma pilha.
+
+**Antes de ler:** o que é um array e uma função recursiva. Fila e pilha foram explicadas acima, e é só isso que se precisa delas aqui.
+
 ## O problema
 
 Muitos dados são **relações**: pessoas e amizades, páginas e links, cidades e estradas, tarefas e dependências. Um **grafo** modela isso com **vértices** (os itens) e **arestas** (as ligações). Perguntas típicas: dá para chegar de A até B? Qual o caminho com menos passos? Quais itens estão conectados entre si?
@@ -27,7 +37,7 @@ const grafo: Grafo = new Map([
 ])
 ```
 
-Com `V` vértices e `E` arestas, a lista usa **O(V + E)** de memória e percorrer os vizinhos de um vértice custa o tamanho da sua lista. A alternativa, a **matriz de adjacência** (`V × V`), usa O(V²) e só compensa em grafos densos ou quando se testa "existe a aresta (u, v)?" o tempo todo.
+Com `V` vértices e `E` arestas, a lista usa **O(V + E)** de memória e percorrer os vizinhos de um vértice custa o tamanho da sua lista. A alternativa, a **matriz de adjacência** (`V × V`), usa O(V²) e só compensa em grafos **densos** (com muitas arestas, perto do máximo possível, V²) ou quando se testa "existe a aresta (u, v)?" o tempo todo.
 
 Nos exemplos abaixo usamos este grafo de 8 vértices (as arestas têm peso, que só importa na lição de Dijkstra):
 
@@ -96,7 +106,13 @@ function dfs(grafo: Grafo, inicio: string): string[] {
 }
 ```
 
-A DFS **não** garante caminhos mínimos, mas serve para outras coisas: achar componentes conectados, detectar ciclos, fazer ordenação topológica (dependências de tarefas) e explorar todas as possibilidades (é a base do backtracking).
+A DFS **não** garante caminhos mínimos, mas serve para outras coisas: achar **componentes conectados** (grupos de vértices que conseguem alcançar uns aos outros), detectar **ciclos** (caminhos que voltam ao ponto de partida) e fazer **ordenação topológica** (colocar tarefas em uma ordem em que cada uma aparece depois daquelas de que depende) e explorar todas as possibilidades (é a base do backtracking).
+
+## Passo a passo no grafo de exemplo
+
+**BFS a partir de A.** A fila começa com `[A]`. Tira A e descobre seus vizinhos B e C, que entram na fila (`[B, C]`). Tira B: seus vizinhos A e C já foram vistos, mas D é novo e entra (`[C, D]`). Tira C: D já foi visto, E é novo (`[D, E]`). Tira D: E já foi visto, F é novo (`[E, F]`). Tira E: G é novo (`[F, G]`). Tira F: G já foi visto, H é novo (`[G, H]`). Tira G e depois H, e a fila esvazia. A ordem de visita é A, B, C, D, E, F, G, H. Registrando quem descobriu quem, H foi descoberto por F, que foi descoberto por D, depois por B e por A. O caminho A, B, D, F, H tem **4 arestas**, o menor número possível até H.
+
+**DFS a partir de A.** Entra em A e vai ao primeiro vizinho novo, B. De B vai a C (A já foi visto). De C vai a D (A e B já foram vistos). De D vai a E. De E vai a G. De G vai a F (E já foi visto). De F vai a H. Em H não há vizinho novo, então a recursão **volta**: H termina, depois F, G, E, D, C, B e A. A ordem de visita é A, B, C, D, E, G, F, H. Repare que a DFS chegou a H por um caminho de 7 arestas, contra as 4 da BFS: ela não se preocupa com o caminho mais curto, só com explorar tudo.
 
 ## Veja os dois em ação
 

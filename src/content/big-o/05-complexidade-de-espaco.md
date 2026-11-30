@@ -6,6 +6,16 @@ summary: "Quanta memória um algoritmo usa em função de n, incluindo a pilha d
 tags: [complexidade, memória, recursão, memoização]
 ---
 
+## O que é complexidade de espaço
+
+A **complexidade de espaço** descreve **quanta memória um algoritmo usa em função do tamanho da entrada**, com a mesma notação Big O usada para o tempo. Um algoritmo que guarda apenas algumas variáveis tem espaço constante, O(1). Um que cria uma cópia da entrada tem espaço linear, O(n).
+
+Por convenção, conta-se o **espaço auxiliar**: a memória extra que o algoritmo aloca, sem contar a própria entrada. Também entra na conta a **pilha de chamadas** das funções recursivas, que é a região de memória onde cada chamada ativa guarda suas variáveis enquanto espera as chamadas seguintes terminarem.
+
+Saber o espaço importa porque memória é limitada e, muitas vezes, dá para **trocar memória por tempo** (guardar resultados para não recalculá-los) ou o contrário.
+
+**Antes de ler:** as lições "O que é Big O" e "Analisando laços e recursão".
+
 ## O problema
 
 Tempo não é o único recurso. Um algoritmo que roda rápido mas precisa de 20 GB de memória não serve em um servidor de 8 GB. A **complexidade de espaço** descreve quanta memória o algoritmo usa em função de `n`, com a mesma notação Big O.

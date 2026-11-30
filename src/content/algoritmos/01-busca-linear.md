@@ -6,6 +6,14 @@ summary: "O jeito mais simples de achar um valor numa coleção, quanto ele cust
 tags: [busca, complexidade, arrays]
 ---
 
+## O que é busca linear
+
+**Busca** é o problema de descobrir se um valor está em uma coleção (uma lista, um array) e, normalmente, em qual posição. A **busca linear**, também chamada de busca sequencial, é o algoritmo mais simples para isso: examina os itens **um por um, do primeiro ao último**, e para quando encontra o valor procurado ou quando a lista acaba.
+
+Ela serve como ponto de partida e como referência para comparar buscas mais sofisticadas. Não tem um autor: é o método que qualquer pessoa usaria ao procurar algo em uma pilha de papéis.
+
+**Antes de ler:** saber o que é um array (uma lista de itens com posições numeradas a partir de zero) e como funciona um laço `for`. A lição "O que é Big O" ajuda a entender a parte de custo, mas não é obrigatória.
+
 ## O problema
 
 Você tem uma coleção de itens e quer saber **se um valor está nela** e, normalmente, **em qual posição**. É a pergunta mais comum da programação: o usuário está na lista de administradores? Esse CPF já foi cadastrado? Qual pedido tem o id 4817?

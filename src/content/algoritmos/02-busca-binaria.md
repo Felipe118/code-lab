@@ -6,6 +6,14 @@ summary: "Como descartar metade dos candidatos a cada comparação, por que isso
 tags: [busca, divisão e conquista, complexidade, arrays]
 ---
 
+## O que é busca binária
+
+A **busca binária** é um algoritmo para encontrar um valor em uma coleção **já ordenada**. Em vez de olhar item por item, ela compara o valor procurado com o elemento do **meio**. Como a coleção está em ordem, essa única comparação diz de que lado o valor pode estar, e a outra metade é descartada inteira. Repetindo isso, o espaço de busca cai pela metade a cada passo, até sobrar um candidato ou nenhum.
+
+Ela existe para tornar a busca muito mais rápida em dados grandes: achar um item entre 1 bilhão exige cerca de 30 comparações, contra até 1 bilhão da busca linear. A ideia aparece em publicações de computação desde os anos 1940 e é famosa por ser fácil de entender e fácil de implementar com erro.
+
+**Antes de ler:** a lição "Busca linear", saber o que é um array e o que significa estar ordenado (em ordem crescente, por exemplo). A parte de custo usa logaritmo, que é explicado na própria lição.
+
 ## O problema
 
 A busca linear confere os itens um a um. Com 1 bilhão de itens, o pior caso são 1 bilhão de comparações. Mas quase ninguém procura uma palavra no dicionário começando pela letra A: você abre perto do meio, vê se passou ou ficou antes, e descarta metade das páginas de uma vez.
@@ -24,6 +32,21 @@ Pense em um intervalo `[low, high]` de posições onde o alvo ainda *pode* estar
 O que sustenta tudo é uma **invariante**: *se o alvo existe no array, ele está dentro de `[low, high]`*. Todo passo preserva essa frase e diminui o intervalo. Quando o intervalo fica vazio (`low > high`), a invariante garante que o alvo não existe.
 
 > Pré-condição obrigatória: o array precisa estar **ordenado** pelo mesmo critério da comparação. Em um array desordenado, o algoritmo roda sem erro e devolve respostas erradas.
+
+## Como funciona, passo a passo
+
+Considere o array ordenado `[2, 5, 8, 11, 14, 17, 20, 23]` (8 elementos, nas posições 0 a 7) e o alvo **17**.
+
+1. O intervalo inicial vai das posições 0 a 7. O meio é a posição 3, que guarda 11. Como 11 é **menor** que 17, o alvo só pode estar à direita. Descarta-se tudo até a posição 3, e o intervalo passa a ser 4 a 7.
+2. O meio de 4 a 7 é a posição 5, que guarda 17. É o alvo: encontrado na posição 5, com apenas **2 comparações**.
+
+Agora procure **4**, que não está no array:
+
+1. Posições 0 a 7, meio na posição 3 (11). Como 11 é maior que 4, descarta-se a direita e o intervalo vai a 0 a 2.
+2. Meio na posição 1 (5). Como 5 é maior que 4, o intervalo vai a 0 a 0.
+3. Meio na posição 0 (2). Como 2 é menor que 4, o início do intervalo passa para a posição 1, que já está depois do fim (0). O intervalo ficou vazio: o 4 não está no array, depois de **3 comparações**.
+
+**Por que isso é correto?** Em todo passo vale uma garantia, chamada de *invariante*: se o alvo existe no array, ele está dentro do intervalo atual. Só se descarta um lado quando a ordem do array prova que o alvo não pode estar ali. Quando o intervalo fica vazio, a garantia diz que o alvo não existe.
 
 ## O algoritmo
 

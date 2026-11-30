@@ -2,9 +2,17 @@
 title: "Dijkstra: menor caminho com pesos"
 order: 8
 level: avancado
-summary: "Como achar o caminho de menor custo em grafos com pesos positivos, por que o algoritmo funciona e onde ele deixa de funcionar."
+summary: "Como achar o caminho de menor custo em grafos com pesos não negativos, por que o algoritmo funciona e onde ele deixa de funcionar."
 tags: [grafos, caminho mínimo, guloso, pesos]
 ---
+
+## O que é o algoritmo de Dijkstra
+
+O **algoritmo de Dijkstra** calcula o **caminho de menor custo** entre um vértice de origem e todos os outros vértices de um grafo cujas arestas têm **pesos não negativos**. O "custo" de um caminho é a soma dos pesos das arestas que ele percorre: pode ser distância, tempo de viagem, preço de um frete ou latência de rede.
+
+Ele foi concebido pelo cientista da computação holandês Edsger W. Dijkstra em 1956 e publicado em 1959. É a base de aplicativos de rotas e de protocolos de roteamento de redes. A ideia central é **gulosa**, ou seja, a cada passo escolhe a melhor opção do momento: fixar o vértice mais próximo ainda não resolvido e usar esse resultado para melhorar as estimativas dos vizinhos. Diferente da busca em largura, que minimiza o número de arestas, o Dijkstra minimiza a **soma dos pesos**.
+
+**Antes de ler:** a lição de busca em largura e em profundidade, que define grafo, vértice, aresta e peso.
 
 ## O problema
 
@@ -30,6 +38,21 @@ flowchart TD
 ```
 
 **Por que funciona?** Seja `u` o pendente de menor estimativa. Qualquer outro caminho até `u` teria que passar por algum vértice pendente, cuja estimativa já é **maior ou igual** à de `u`, e depois só somaria custos **não negativos**. Então nenhum caminho alternativo pode vencer a estimativa atual de `u`, e ela é definitiva. É um algoritmo **guloso** cuja escolha é provadamente segura, graças aos pesos não negativos.
+
+## Passo a passo no grafo de exemplo
+
+Partindo de A. No início, A vale 0 e todos os outros valem infinito.
+
+1. **Fixa A (0).** Relaxa suas arestas: B passa a valer 4 (0 + 4) e C passa a valer 2 (0 + 2).
+2. **Fixa C (2)**, o menor entre os pendentes. Por C, chegar em B custa 2 + 1 = 3, que é menor que 4, então B melhora para 3. D passa a valer 10 (2 + 8) e E passa a valer 12 (2 + 10).
+3. **Fixa B (3).** Por B, chegar em D custa 3 + 5 = 8, menor que 10, então D melhora para 8.
+4. **Fixa D (8).** Por D, chegar em E custa 8 + 2 = 10, menor que 12, então E melhora para 10. F passa a valer 14 (8 + 6).
+5. **Fixa E (10).** G passa a valer 13 (10 + 3).
+6. **Fixa G (13).** Por G, chegar em F custaria 13 + 1 = 14, o mesmo valor que F já tem, então não melhora. H passa a valer 15 (13 + 2).
+7. **Fixa F (14).** Por F, chegar em H custaria 14 + 5 = 19, pior que 15, e não melhora.
+8. **Fixa H (15).** Fim.
+
+As distâncias finais são: A 0, C 2, B 3, D 8, E 10, G 13, F 14, H 15. Repare que o primeiro valor encontrado para B (4, pela aresta direta) foi **corrigido** por um caminho melhor (3), e que cada vértice só é fixado depois que nenhuma estimativa menor pode existir. Para ver o caminho, siga os "pais" de trás para frente: H veio de G, G de E, E de D, D de B, B de C e C de A, o que dá A → C → B → D → E → G → H.
 
 ## Veja funcionando
 
@@ -90,7 +113,7 @@ Para reconstruir o caminho até um destino, siga os `pai` do destino de volta at
 | Varredura linear (acima) | O(V² + E) |
 | Heap binário (fila de prioridade) | O((V + E) log V) |
 
-Com um **heap**, extrair o mínimo custa O(log V) e cada relaxamento bem-sucedido custa mais O(log V). Em grafos esparsos (`E` perto de `V`), isso é muito melhor que O(V²). A estrutura heap é vista na trilha de estruturas de dados.
+Com um **heap** (uma estrutura que mantém os elementos de modo a entregar o menor deles rapidamente), extrair o mínimo custa O(log V) e cada relaxamento bem-sucedido custa mais O(log V). Em grafos **esparsos** (com poucas arestas, `E` perto de `V`), isso é muito melhor que O(V²). A estrutura heap é vista na trilha de estruturas de dados.
 
 ## Onde Dijkstra falha
 

@@ -6,6 +6,14 @@ summary: "Onde a análise de Big O engana ou é mal aplicada: constantes, custos
 tags: [complexidade, desempenho, medição, boas práticas]
 ---
 
+## O que é analisar desempenho na prática
+
+Big O é um **modelo simplificado**: ele conta operações e ignora constantes, memória cache, rede, disco e tudo o que não for o algoritmo em si. Isso o torna ótimo para comparar o crescimento de soluções, mas significa que, sozinho, ele **não prevê o tempo real** de um programa.
+
+Analisar desempenho na prática é combinar três coisas: a **classe de complexidade** (o mapa de como o custo cresce), o **tamanho real dos dados** do seu problema (a escala) e a **medição** de onde o tempo é de fato gasto (o perfil de execução, ou *profiling*). Esta lição reúne os casos em que a teoria e a prática se separam e mostra como evitar os erros mais comuns.
+
+**Antes de ler:** as lições anteriores da trilha, principalmente "O que é Big O" e "Analisando laços e recursão".
+
 ## O problema
 
 Saber Big O é necessário, mas não suficiente para escrever código rápido. Na prática, a análise falha de duas maneiras: **usada de menos** (um O(n²) escondido que ninguém viu) e **usada demais** (otimizar uma classe de complexidade que nunca foi o gargalo). Esta lição reúne os casos em que a teoria e a prática se separam.

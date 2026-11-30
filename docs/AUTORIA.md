@@ -36,15 +36,32 @@ tags: [busca, complexidade]
 
 ### Estrutura do conteúdo
 
-Cada lição segue esta ordem (nomes de seção podem variar):
+Cada lição segue esta ordem (nomes de seção podem variar, mas **"O que é" vem sempre primeiro**):
 
-1. **O problema** (motivação): por que o assunto existe.
-2. **Modelo mental**: a ideia central em linguagem simples, com diagrama quando ajudar.
-3. **Detalhamento técnico**: algoritmo, regras, definição precisa.
-4. **Exemplo prático**: um caso real ou código executável.
-5. **Armadilhas comuns**: erros típicos e o que evitar.
-6. **Resumo**: lista curta do que ficar.
-7. **Exercícios**: no mínimo três blocos `quiz`.
+1. **O que é**: define o conceito principal em linguagem simples, antes de qualquer problema ou código. Responde: o que é, para que serve, de onde vem a ideia (nome, autor ou origem, quando relevante) e o que o leitor precisa saber antes (pré-requisitos).
+2. **O problema** (motivação): por que o assunto existe.
+3. **Modelo mental**: a ideia central em linguagem simples, com diagrama quando ajudar.
+4. **Como funciona** (detalhamento técnico): o funcionamento em prosa, passo a passo, e **por que ele funciona**. Só depois entram código, fórmulas e visualizações, que complementam a explicação e não a substituem.
+5. **Exemplo prático**: um caso real ou código executável.
+6. **Armadilhas comuns**: erros típicos e o que evitar.
+7. **Resumo**: lista curta do que ficar.
+8. **Exercícios**: no mínimo três blocos `quiz`.
+
+Exemplo de abertura:
+
+```md
+## O que é o algoritmo de Dijkstra
+
+O algoritmo de Dijkstra calcula o caminho de menor custo entre um vértice de origem
+e todos os outros de um grafo com pesos não negativos nas arestas. Foi publicado por
+Edsger Dijkstra em 1959. Ele é a base de rotas em mapas e de protocolos de roteamento
+de redes.
+
+Antes de ler, é útil saber o que é um grafo (vértices ligados por arestas) e a
+diferença entre contar arestas e somar pesos.
+```
+
+Termos técnicos novos (grafo, vértice, relaxamento, inversão, estável...) são definidos no ponto em que aparecem pela primeira vez, ou a lição aponta onde foram definidos.
 
 Use `##` para as seções principais e `###` para subseções. Esses dois níveis formam o sumário lateral. Não use `#` no corpo (o título vem do frontmatter).
 
@@ -174,7 +191,10 @@ Para gráficos, reaproveite `components/controls/LineChart.vue` (aceita escala l
 ## 6. Checklist de qualidade de uma lição
 
 - [ ] Frontmatter completo e `summary` entre aspas.
-- [ ] Segue a estrutura: problema, modelo mental, detalhamento, exemplo, armadilhas, resumo, exercícios.
+- [ ] Abre com a seção **"O que é"** (definição, para que serve, origem, pré-requisitos), antes de qualquer problema ou código.
+- [ ] Explica o funcionamento em prosa, passo a passo, e por que funciona, antes do código e da visualização.
+- [ ] Todo termo técnico novo é definido onde aparece (ou aponta a lição que o define).
+- [ ] Segue a estrutura: o que é, problema, modelo mental, como funciona, exemplo, armadilhas, resumo, exercícios.
 - [ ] Pelo menos um recurso não textual (diagrama, visualização ou laboratório) quando o assunto permite.
 - [ ] No mínimo três exercícios, com explicação que ensina (não só "a resposta é B").
 - [ ] Números e fórmulas conferidos (rode o código dos exemplos ou faça a conta).
@@ -182,7 +202,7 @@ Para gráficos, reaproveite `components/controls/LineChart.vue` (aceita escala l
 - [ ] Rótulos do Mermaid entre aspas.
 - [ ] Todos os embeds usados existem no registro.
 - [ ] Abri a lição no navegador, nos dois temas, e nada quebrou.
-- [ ] `npm test` passa. O teste `tests/lessons.test.ts` confere automaticamente que todas as lições renderizam sem erro, têm 3+ exercícios e usam embeds registrados.
+- [ ] `npm test` passa. O teste `tests/lessons.test.ts` confere automaticamente que todas as lições renderizam sem erro, têm 3+ exercícios, usam embeds registrados e **abrem com `## O que é ...` seguido de pelo menos 300 caracteres de texto** antes de qualquer código, diagrama, embed ou exercício.
 
 ## 7. Referências externas
 

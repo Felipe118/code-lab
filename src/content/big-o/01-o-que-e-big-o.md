@@ -6,6 +6,14 @@ summary: "Como descrever o custo de um algoritmo de forma independente da máqui
 tags: [complexidade, análise, notação assintótica]
 ---
 
+## O que é Big O
+
+Big O (lê-se "big ó") é uma notação que descreve **como o custo de um algoritmo cresce quando o tamanho da entrada cresce**. O "custo" costuma ser o número de operações que o algoritmo executa (tempo) ou a quantidade de memória que ele usa (espaço). Em vez de dizer "esta função leva 3 segundos", o Big O diz "se eu dobrar a entrada, o trabalho dobra" (escrevemos O(n)) ou "o trabalho quadruplica" (O(n²)).
+
+Ele serve para comparar algoritmos sem depender do computador, da linguagem ou do momento em que o teste foi feito, e para prever se uma solução continuará aceitável quando os dados crescerem. O símbolo vem da teoria dos números do fim do século XIX (Paul Bachmann e Edmund Landau) e foi levado à análise de algoritmos por Donald Knuth, nos anos 1970.
+
+**Antes de ler:** basta saber ler um laço `for` e uma função simples. Potências e logaritmos aparecem aos poucos, e cada um é explicado quando surge.
+
 ## O problema: "meu código é rápido?"
 
 Você escreveu duas versões de uma função e quer saber qual é melhor. A primeira ideia é cronometrar. O problema é que o tempo medido depende do computador, do navegador, do que mais está rodando e, principalmente, **do tamanho dos dados usados no teste**. Uma função pode ser instantânea com 100 itens e levar minutos com 1 milhão.

@@ -6,6 +6,14 @@ summary: "As classes de custo mais comuns, de O(1) a O(n!), com exemplos reais e
 tags: [complexidade, big o, crescimento]
 ---
 
+## O que são classes de crescimento
+
+Uma **classe de crescimento** é um grupo de algoritmos cujo custo cresce "do mesmo jeito" quando a entrada aumenta. Cada classe tem o nome da função matemática que a representa: **constante** (O(1), o custo não muda), **logarítmica** (O(log n), cresce muito devagar), **linear** (O(n), cresce na mesma proporção da entrada), **quadrática** (O(n²), cresce com o quadrado), **exponencial** (O(2ⁿ), dobra a cada elemento a mais), entre outras.
+
+Saber a classe de um algoritmo dá uma resposta rápida a uma pergunta prática: **até que tamanho de entrada isso funciona?** É como reconhecer a ordem de grandeza de um número antes de fazer a conta exata. Os nomes vêm da matemática de funções e foram adotados na análise de algoritmos junto com o próprio Big O.
+
+**Antes de ler:** a lição "O que é Big O", que explica o que significa dizer que um custo é O(n).
+
 ## Por que conhecer as classes
 
 Quase todo algoritmo que você encontrar cai em uma meia dúzia de classes de crescimento. Reconhecer a classe de um código é como reconhecer a ordem de grandeza de um número: dá uma noção imediata de **até onde aquilo escala**.

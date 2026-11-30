@@ -6,6 +6,14 @@ summary: "Os dois algoritmos de ordenação mais simples, o que eles fazem passo
 tags: [ordenação, complexidade, arrays, inversões]
 ---
 
+## O que é ordenação (e o que são bubble sort e insertion sort)
+
+**Ordenar** é reorganizar uma coleção para que seus elementos fiquem em uma ordem definida, como do menor para o maior. Um **algoritmo de ordenação** é um procedimento passo a passo que faz isso. Ordenar é a base de muita coisa: relatórios, listas de resultados e a preparação de dados para a busca binária.
+
+Esta lição apresenta os dois algoritmos mais simples. O **bubble sort** ("ordenação da bolha") compara vizinhos e troca os que estão fora de ordem, de modo que o maior elemento "sobe" até o fim, como uma bolha. O **insertion sort** ("ordenação por inserção") funciona como ordenar cartas na mão: pega cada elemento e o encaixa no lugar certo entre os que já estão em ordem. Os nomes vêm dessas imagens. Os dois são lentos para dados grandes, mas explicam as ideias que os algoritmos rápidos reaproveitam.
+
+**Antes de ler:** saber o que é um array, como trocar dois elementos de posição e como ler um laço dentro de outro.
+
 ## O problema
 
 Ordenar é uma das tarefas mais comuns da computação: listar pedidos por data, mostrar resultados por relevância, preparar dados para a busca binária. Dado um array, queremos reorganizá-lo para que cada elemento seja menor ou igual ao seguinte.
@@ -69,6 +77,16 @@ Experimente estas três entradas nos dois algoritmos e observe os contadores:
 - **Já ordenada:** insertion sort faz `n - 1` comparações e **zero** trocas. Bubble sort com parada antecipada também faz `n - 1`.
 - **Invertida:** o pior caso dos dois. As comparações chegam a `n(n-1)/2`.
 - **Embaralhada:** fica no meio do caminho.
+
+## Um exemplo passo a passo
+
+Veja os dois algoritmos com o array `[4, 2, 3]`.
+
+**Bubble sort.** Na primeira passada, compara 4 e 2: estão fora de ordem, troca (`[2, 4, 3]`). Compara 4 e 3: troca de novo (`[2, 3, 4]`). O maior elemento, o 4, chegou ao fim. Na segunda passada, compara 2 e 3: já estão em ordem. Como a passada inteira terminou sem nenhuma troca, o array está ordenado. Total: 3 comparações e 2 trocas.
+
+**Insertion sort.** O prefixo ordenado começa só com `[4]`. Pega o 2 e compara com o 4: o 4 é maior, então troca (`[2, 4, 3]`), e o prefixo passa a ser `[2, 4]`. Pega o 3 e compara com o 4: troca (`[2, 3, 4]`). Compara com o 2: o 2 não é maior, então para. Total: 3 comparações e 2 trocas.
+
+Os dois fizeram 2 trocas por um motivo: o array `[4, 2, 3]` tem 2 pares fora de ordem, (4, 2) e (4, 3), e cada troca de vizinhos desfaz exatamente um deles. Esses pares têm nome, e a próxima seção os explica.
 
 ## O que realmente mede o trabalho: inversões
 

@@ -6,6 +6,14 @@ summary: "Como transformar recursões exponenciais em soluções polinomiais gua
 tags: [programação dinâmica, memoização, otimização, recursão]
 ---
 
+## O que é programação dinâmica
+
+**Programação dinâmica** (em inglês, *dynamic programming*, ou DP) é uma técnica para resolver problemas que podem ser divididos em subproblemas que **se repetem**. Em vez de resolver o mesmo subproblema várias vezes, ela o resolve **uma única vez**, guarda a resposta em uma tabela (ou em um mapa) e reutiliza essa resposta sempre que ela for necessária de novo.
+
+A técnica foi formalizada pelo matemático Richard Bellman na década de 1950. Aqui, "programação" não quer dizer escrever código: quer dizer **planejar** (como em "programação de uma produção"), e "dinâmica" se refere a decisões tomadas em etapas. O nome é histórico e engana, mas a ideia é simples: lembrar o que já foi calculado. Ela transforma soluções exponenciais em polinomiais e está por trás de ferramentas como o `diff`, de corretores ortográficos e de comparações de sequências de DNA.
+
+**Antes de ler:** a lição "Recursão e backtracking" e, na trilha de Big O, a lição sobre complexidade de espaço, onde o Fibonacci recursivo mostra o problema que a DP resolve.
+
 ## O problema
 
 Na trilha de Big O vimos que o Fibonacci recursivo ingênuo é exponencial porque refaz o mesmo trabalho: `fib(2)` é calculado várias vezes dentro de `fib(4)`. Muitos problemas de otimização e contagem têm essa mesma doença: a recursão natural explora o mesmo subproblema inúmeras vezes.
@@ -111,6 +119,21 @@ Uma **subsequência** mantém a ordem dos caracteres, mas pode pular alguns: `AC
 - **Base:** `L[0][j] = L[i][0] = 0` (texto vazio não tem nada em comum).
 - **Ordem:** linha por linha, pois cada célula depende de cima, da esquerda e da diagonal.
 - **Resposta:** `L[m][n]`. Para recuperar a própria subsequência, volte do canto final seguindo de onde cada valor veio.
+
+**Por que essa recorrência funciona?** Se os últimos caracteres dos dois prefixos são iguais, eles podem sempre ser colocados no fim da melhor subsequência dos prefixos menores, então vale 1 mais a diagonal. Se são diferentes, pelo menos um deles não participa da resposta, então a resposta é a melhor entre descartar o último de `a` (célula de cima) ou o último de `b` (célula da esquerda).
+
+### Um exemplo pequeno, à mão
+
+Compare `AB` com `BA`. A tabela tem uma linha para cada caractere de `AB` e uma coluna para cada caractere de `BA`, além da linha e da coluna do texto vazio, preenchidas com 0.
+
+- Célula (A, B): os caracteres são diferentes, então vale o maior entre a célula de cima (0) e a da esquerda (0): **0**.
+- Célula (A, A): os caracteres são iguais, então vale 1 mais a célula da diagonal (0): **1**.
+- Célula (B, B): iguais, 1 mais a diagonal (0): **1**.
+- Célula (B, A): diferentes, o maior entre cima (1) e esquerda (1): **1**.
+
+O canto final vale 1, ou seja, a maior subsequência comum tem tamanho 1. Para descobrir qual é, volta-se do canto: em (B, A) os caracteres diferem e o valor veio de cima, então sobe para (A, A). Ali os caracteres coincidem, então `A` faz parte da resposta. Resposta: `A` (o `B` também seria uma resposta válida, de mesmo tamanho).
+
+Agora veja o mesmo processo em um exemplo maior.
 
 Avance passo a passo e observe: células **laranjas** são as calculadas, as de **contorno azul** são as que o cálculo consultou, e na volta o caminho verde revela os caracteres da resposta. Troque os textos para testar outros pares (por exemplo `AGGTAB` e `GXTXAYB`).
 

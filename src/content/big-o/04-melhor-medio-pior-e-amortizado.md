@@ -6,6 +6,14 @@ summary: "Por que o mesmo algoritmo tem custos diferentes conforme a entrada, e 
 tags: [complexidade, pior caso, amortizado, arrays dinâmicos]
 ---
 
+## O que são melhor, médio e pior caso, e custo amortizado
+
+O custo de um algoritmo nem sempre depende só do **tamanho** da entrada: depende também de **quais dados** chegam. A busca linear termina logo se o item procurado é o primeiro e demora mais se é o último. Por isso se fala em três casos para entradas do mesmo tamanho: o **melhor caso** (a entrada mais favorável), o **pior caso** (a mais desfavorável) e o **caso médio** (o custo esperado sobre todas as entradas possíveis).
+
+O **custo amortizado** é uma ideia diferente: ele aparece quando uma operação é barata quase sempre e cara só de vez em quando. Em vez de olhar uma operação isolada, calcula-se o custo **médio por operação ao longo de uma sequência delas**, sem supor sorte nem distribuição de dados. O exemplo clássico é adicionar itens a um array que cresce.
+
+**Antes de ler:** as lições "O que é Big O" e "Classes de crescimento".
+
 ## O problema
 
 Até aqui falamos como se um algoritmo tivesse **um** custo para cada `n`. Na prática o custo depende também de **quais dados** chegam. A busca linear acha o item na primeira posição ou na última. Um algoritmo de ordenação pode receber uma lista já ordenada ou toda embaralhada.

@@ -6,6 +6,14 @@ summary: "Como contar operações em código real, de laços aninhados a relaç�
 tags: [complexidade, laços, recursão, recorrência]
 ---
 
+## O que é analisar laços e recursão
+
+Analisar a complexidade de um código é **ler o código e transformá-lo em uma função de custo**: contar quantas vezes cada trecho executa em função do tamanho `n` da entrada e, depois, manter só o termo que mais pesa. Em código com **laços**, isso é aritmética: o custo de um laço é o número de voltas multiplicado pelo custo de cada volta.
+
+Em código **recursivo** (funções que chamam a si mesmas) a conta é diferente, porque o custo de uma chamada depende do custo das chamadas menores. Por isso se escreve uma **recorrência**: uma equação que expressa o custo para `n` em termos do custo para entradas menores, como `T(n) = 2T(n/2) + n`. Resolver a recorrência dá a classe de complexidade.
+
+**Antes de ler:** as lições "O que é Big O" e "Classes de crescimento". Recursão é apresentada com calma na trilha de Algoritmos, mas aqui basta saber que uma função pode chamar a si mesma.
+
 ## O problema
 
 Saber que "O(n²) é lento" ajuda pouco se você não consegue olhar para um trecho de código e dizer qual é a classe dele. A análise de complexidade é uma habilidade de **leitura de código**: você identifica quantas vezes cada parte executa e combina os resultados.
