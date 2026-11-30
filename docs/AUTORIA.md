@@ -131,6 +131,9 @@ Embeds disponíveis:
 | `big-o/GrowthChart` | Compara curvas de crescimento | `max`, `curves` |
 | `big-o/OpCounterLab` | Mede operações do seu código em vários `n` | nenhuma |
 | `algoritmos/BinarySearchViz` | Busca binária passo a passo | `size`, `target` |
+| `algoritmos/SortingViz` | Bubble, insertion, merge e quick sort | `algorithm` (bubble, insertion, merge, quick), `size`, `input` (random, sorted, reversed) |
+| `algoritmos/GraphTraversalViz` | BFS, DFS e Dijkstra em um grafo de 8 vértices | `algorithm` (bfs, dfs, dijkstra), `start`, `target` |
+| `algoritmos/DPTableViz` | Tabela da maior subsequência comum | `a`, `b` (até 9 caracteres) |
 
 Um `name` que não existe no registro mostra um aviso no lugar do componente.
 

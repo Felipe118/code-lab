@@ -92,8 +92,8 @@ Implementado:
 
 Conteúdo pronto:
 - **Big O** (6 lições): o que é Big O, classes de crescimento, laços e recursão, melhor/médio/pior caso e amortizado, espaço, armadilhas na prática;
-- **Algoritmos** (2 lições): busca linear e busca binária, com visualização interativa.
+- **Algoritmos** (8 lições): busca linear e binária, ordenação (bubble, insertion, merge e quick sort), recursão e backtracking, programação dinâmica, BFS/DFS e Dijkstra, com visualizações passo a passo.
 
-Pendente: conteúdo das demais trilhas (tarefas 10 a 18).
+Pendente: conteúdo das demais trilhas (tarefas 11 a 18).
 
 Para escrever lições e criar visualizações, veja `docs/AUTORIA.md`.
