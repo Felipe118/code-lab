@@ -15,5 +15,15 @@ export const embeds: Record<string, Component> = {
   'estruturas-de-dados/LinkedListViz': defineAsyncComponent(() => import('./estruturas-de-dados/LinkedListViz.vue')),
   'big-o/GrowthChart': defineAsyncComponent(() => import('./big-o/GrowthChart.vue')),
   'big-o/OpCounterLab': defineAsyncComponent(() => import('./big-o/OpCounterLab.vue')),
+  'arquitetura-de-computadores/BitsLab': defineAsyncComponent(() => import('./arquitetura-de-computadores/BitsLab.vue')),
+  'arquitetura-de-computadores/CpuCycleViz': defineAsyncComponent(() => import('./arquitetura-de-computadores/CpuCycleViz.vue')),
+  'arquitetura-de-computadores/CacheLocalityViz': defineAsyncComponent(
+    () => import('./arquitetura-de-computadores/CacheLocalityViz.vue'),
+  ),
+  'arquitetura-de-computadores/SchedulerViz': defineAsyncComponent(() => import('./arquitetura-de-computadores/SchedulerViz.vue')),
+  'concorrencia/RaceConditionViz': defineAsyncComponent(() => import('./concorrencia/RaceConditionViz.vue')),
+  'concorrencia/DeadlockViz': defineAsyncComponent(() => import('./concorrencia/DeadlockViz.vue')),
+  'concorrencia/EventLoopViz': defineAsyncComponent(() => import('./concorrencia/EventLoopViz.vue')),
+  'concorrencia/ProducerConsumerViz': defineAsyncComponent(() => import('./concorrencia/ProducerConsumerViz.vue')),
   'lab/CodeLab': defineAsyncComponent(() => import('@/components/lab/CodeLab.vue')),
 }
