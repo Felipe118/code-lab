@@ -69,6 +69,12 @@ export function useStepper<S>(steps: Ref<readonly S[]>, options: { initialSpeed?
     index.value = 0
   }
 
+  /** Vai direto a um passo (limitado ao intervalo válido). Útil para mostrar o resultado de uma operação nova. */
+  function goTo(target: number): void {
+    pause()
+    index.value = Math.max(0, Math.min(target, steps.value.length - 1))
+  }
+
   watch(speed, () => {
     if (playing.value) schedule()
   })
@@ -76,5 +82,5 @@ export function useStepper<S>(steps: Ref<readonly S[]>, options: { initialSpeed?
 
   if (getCurrentInstance()) onBeforeUnmount(clearTimer)
 
-  return { index, playing, speed, canAutoplay, current, total, atEnd, play, pause, next, prev, reset }
+  return { index, playing, speed, canAutoplay, current, total, atEnd, play, pause, next, prev, reset, goTo }
 }

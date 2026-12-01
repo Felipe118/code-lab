@@ -151,6 +151,10 @@ Embeds disponíveis:
 | `algoritmos/SortingViz` | Bubble, insertion, merge e quick sort | `algorithm` (bubble, insertion, merge, quick), `size`, `input` (random, sorted, reversed) |
 | `algoritmos/GraphTraversalViz` | BFS, DFS e Dijkstra em um grafo de 8 vértices | `algorithm` (bfs, dfs, dijkstra), `start`, `target` |
 | `algoritmos/DPTableViz` | Tabela da maior subsequência comum | `a`, `b` (até 9 caracteres) |
+| `estruturas-de-dados/HashTableViz` | Inserção em hash table com encadeamento, colisões e redimensionamento | `keys`, `capacity`, `maxLoadFactor` |
+| `estruturas-de-dados/BSTViz` | Inserir e remover em BST, com opção de balanceamento AVL e rotações | `keys`, `balanced` |
+| `estruturas-de-dados/HeapViz` | Min-heap como árvore e como array (inserir sobe, extrair desce) | `values` |
+| `estruturas-de-dados/LinkedListViz` | Lista simplesmente ligada com `head`: inserir, buscar e remover | `values` |
 
 Um `name` que não existe no registro mostra um aviso no lugar do componente.
 
